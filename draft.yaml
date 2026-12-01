@@ -1,0 +1,99 @@
+models:
+  Role:
+    name: string
+    relationships:
+      hasMany: User
+
+  User:
+    role_id: id foreign:roles.id
+    name: string
+    email: string unique
+    password: string
+    relationships:
+      belongsTo: Role
+      hasMany: Note, Quote, Order, Ticket, WorkOrder
+
+  Company:
+    name: string
+    address: string
+    phone: string
+    email: string
+    bkr_checked: boolean default:false
+    relationships:
+      hasMany: Note, Contract, Quote, Ticket
+
+  Note:
+    company_id: id foreign:companies.id
+    user_id: id foreign:users.id
+    type: enum:call_note,meeting_note,ticket
+    note: text
+    relationships:
+      belongsTo: Company, User
+
+  Product:
+    name: string
+    price: decimal:8,2
+    stock: integer default:0
+    relationships:
+      hasMany: Quote, Order, Ticket
+
+  Quote:
+    company_id: id foreign:companies.id
+    user_id: id foreign:users.id
+    product_id: id foreign:products.id
+    quantity: integer
+    maintenance_contract: boolean default:false
+    status: enum:draft,approved,rejected
+    relationships:
+      belongsTo: Company, User, Product
+      hasMany: Contract
+
+  Contract:
+    company_id: id foreign:companies.id
+    quote_id: id foreign:quotes.id
+    start_date: date
+    end_date: date
+    relationships:
+      belongsTo: Company, Quote
+      hasMany: Invoice
+
+  Invoice:
+    contract_id: id foreign:contracts.id
+    amount: decimal:10,2
+    due_date: date
+    paid: boolean default:false
+    relationships:
+      belongsTo: Contract
+
+  Order:
+    user_id: id foreign:users.id
+    product_id: id foreign:products.id
+    quantity: integer
+    status: enum:pending,ordered,delivered
+    relationships:
+      belongsTo: User, Product
+
+  Ticket:
+    company_id: id foreign:companies.id
+    user_id: id foreign:users.id
+    product_id: id nullable foreign:products.id
+    description: text
+    type: enum:breakdown,periodic_maintenance
+    priority: enum:low,normal,high
+    scheduled_at: datetime nullable
+    status: enum:new,scheduled,completed
+    relationships:
+      belongsTo: Company, User, Product
+      hasMany: WorkOrder
+
+  WorkOrder:
+    ticket_id: id foreign:tickets.id
+    user_id: id foreign:users.id
+    activities: text
+    materials: text nullable
+    hours: decimal:5,2 nullable
+    relationships:
+      belongsTo: Ticket, User
+
+controllers:
+  # ...
