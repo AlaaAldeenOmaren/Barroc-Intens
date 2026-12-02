@@ -29,6 +29,14 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+          Fortify::loginView(function() {
+             return Inertia::render('auth/Login');
+        });
+
+        Fortify::registerView(function() {
+             return Inertia::render('auth/register');
+        });
+
         $this->configureActions();
         $this->configureViews();
         $this->configureRateLimiting();
