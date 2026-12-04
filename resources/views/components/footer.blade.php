@@ -1,5 +1,5 @@
 {{ $slot }}
-<footer class="bg-black h-64  rounded-t-2xl px-6 text-white flex items-center p-4">
+<footer class="bg-black rounded-t-2xl px-6 py-14 mt-30 text-white flex items-center">
     <div class="grid grid-cols-3 items-center w-full">
         <div class="justify-self-start">
         <ul class="ml-2">
