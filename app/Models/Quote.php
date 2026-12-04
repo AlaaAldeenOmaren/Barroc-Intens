@@ -21,7 +21,9 @@ class Quote extends Model
         'user_id',
         'product_id',
         'quantity',
+        'bean_product_id',
         'maintenance_contract',
+        'maintenance_visits_per_year',
         'status',
     ];
 
@@ -37,6 +39,7 @@ class Quote extends Model
             'company_id' => 'integer',
             'user_id' => 'integer',
             'product_id' => 'integer',
+            'bean_product_id' => 'integer',
             'maintenance_contract' => 'boolean',
         ];
     }
@@ -54,6 +57,16 @@ class Quote extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function beanProduct(): BelongsTo
+    {
+        return $this->belongsTo(Product::class, 'bean_product_id');
+    }
+
+    public function statusLabel(): string
+    {
+        return ['draft' => 'Wacht op goedkeuring', 'approved' => 'Goedgekeurd', 'rejected' => 'Afgewezen'][$this->status] ?? $this->status;
     }
 
     public function contracts(): HasMany
