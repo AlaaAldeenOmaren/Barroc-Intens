@@ -1,3 +1,4 @@
+ @vite(['resources/css/app.css', 'resources/js/app.js'])
 <header class="bg-black rounded-b-2xl text-white">
     <nav class="flex flex-row justify-between items-center px-6  py-8">
         <h1 class="ml-3 text-3xl">B</h1>
