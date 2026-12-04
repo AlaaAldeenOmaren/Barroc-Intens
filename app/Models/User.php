@@ -45,6 +45,7 @@ class User extends Authenticatable
             'id' => 'integer',
             'role_id' => 'integer',
             'password' => 'hashed',
+            'email_verified_at' => 'datetime',
         ];
     }
 
