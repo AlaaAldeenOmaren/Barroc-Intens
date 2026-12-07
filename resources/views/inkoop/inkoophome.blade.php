@@ -1,4 +1,5 @@
-<x-applayout>
+<x-layouts.app>
+
 
 <body class="">
 
@@ -7,5 +8,5 @@
 </main>
 
 </body>
-</x-applayout>
+</x-layouts.app>
 

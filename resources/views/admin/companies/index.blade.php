@@ -1,4 +1,4 @@
-<x-applayout>
+<x-layouts.app>
     <div class="max-w-6xl mx-auto px-6 py-8 space-y-6">
         <div class="flex flex-wrap items-center gap-4 border-b border-gray-200 pb-3 text-sm">
             <a href="{{ route('admin.dashboard') }}" class="font-medium hover:underline">Dashboard</a>
@@ -67,4 +67,4 @@
             {{ $companies->links() }}
         </div>
     </div>
-</x-applayout>
+</x-layouts.app>

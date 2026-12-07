@@ -1,4 +1,4 @@
-<x-applayout>
+<x-layouts.app>
 
     <main class="h-screen">
         <div class="max-w-2xl mx-auto px-6 py-8 space-y-6">
@@ -44,4 +44,4 @@
 
         </div>
     </main>
-</x-applayout>
+</x-layouts.app>

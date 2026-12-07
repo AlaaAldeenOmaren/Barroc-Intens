@@ -1,17 +1,5 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>@yield('title', 'Finance') | Barroc Intens</title>
-
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+<x-layouts.app>
     <link rel="stylesheet" href="{{ asset('css/finance.css') }}">
-</head>
-<body>
-    <x-header></x-header>
-
     <main class="finance-app min-h-screen">
         @include('Finance.partials.nav')
 
@@ -30,6 +18,5 @@
         @yield('finance-content')
     </main>
 
-    <x-footer></x-footer>
-</body>
-</html>
+    
+</x-layouts.app>

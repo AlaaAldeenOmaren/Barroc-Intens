@@ -1,4 +1,4 @@
-<x-applayout>
+<x-layouts.app>
     <main class="h-screen">
             <div class="max-w-6xl mx-auto px-6 py-8 space-y-6">
         <div class="flex flex-wrap items-center gap-4 border-b border-gray-200 pb-3 text-sm">
@@ -16,4 +16,4 @@
             <button type="submit" class="px-4 py-2 bg-gray-900 text-white rounded text-sm">Uitloggen</button>
         </form>
     </main>
-</x-applayout>
+</x-layouts.app>

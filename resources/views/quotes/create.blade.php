@@ -1,14 +1,5 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nieuwe offerte</title>
-    @vite(['resources/css/app.css'])
-</head>
-<body>
-<x-header></x-header>
-<x-main-nav></x-main-nav>
+<x-layouts.app>
+<x-main-nav />
 <main class="mx-auto flex max-w-5xl flex-col gap-6 p-6">
     <h2 class="text-2xl font-semibold">Nieuwe offerte</h2>
 
@@ -74,6 +65,4 @@
         </div>
     </form>
 </main>
-<x-footer></x-footer>
-</body>
-</html>
+</x-layouts.app>
