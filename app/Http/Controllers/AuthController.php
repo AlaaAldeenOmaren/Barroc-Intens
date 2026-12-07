@@ -50,7 +50,7 @@ class AuthController extends Controller
         return match ($user->role?->name) {
             'Admin' => route('admin.dashboard'),
             'Inkoop' => route('inkoophome'),
-            'Sales' => route('sales.dashboard'),
+            'Sales' => route('sales.index'),
             'Finance' => route('finance.dashboard'),
             'Hoofd Maintenance' => route('maintenance.head.dashboard'),
             'Onderhoudsmedewerker' => route('maintenance.worker.dashboard'),
