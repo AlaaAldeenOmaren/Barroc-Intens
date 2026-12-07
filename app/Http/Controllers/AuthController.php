@@ -52,7 +52,7 @@ class AuthController extends Controller
             'Inkoop' => route('inkoophome'),
             'Sales' => route('sales.index'),
             'Finance' => route('finance.dashboard'),
-            'Hoofd Maintenance' => route('maintenance.head.dashboard'),
+            'Hoofd Maintenance' => route('maintenance.index'),
             'Onderhoudsmedewerker' => route('maintenance.worker.dashboard'),
             'Klantenservice' => route('support.dashboard'),
             default => route('companies.index'),

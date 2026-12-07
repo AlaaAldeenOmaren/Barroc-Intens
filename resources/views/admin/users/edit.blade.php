@@ -1,4 +1,4 @@
-<x-applayout>
+<x-layouts.app>
     <div class="max-w-2xl mx-auto px-6 py-8 space-y-6">
         <div class="flex items-center justify-between">
             <h1 class="text-xl font-semibold">Medewerker bewerken</h1>
