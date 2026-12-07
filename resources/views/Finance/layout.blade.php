@@ -1,22 +1,22 @@
-<x-layouts.app>
-    <link rel="stylesheet" href="{{ asset('css/finance.css') }}">
-    <main class="finance-app min-h-screen">
-        @include('Finance.partials.nav')
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        @if (session('finance_message'))
-            <p role="status">{{ session('finance_message') }}</p>
-        @endif
+    <title>@yield('title') | Barroc Intens</title>
 
-        @if ($errors->any())
-            <ul role="alert">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        @endif
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
 
+    <x-header></x-header>
+
+    <main>
         @yield('finance-content')
     </main>
 
-    
-</x-layouts.app>
+    <x-footer></x-footer>
+
+</body>
+</html>
