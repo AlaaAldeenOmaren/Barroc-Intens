@@ -65,4 +65,4 @@
             </div>
         </form>
     </div>
-</x-layout.app>
+</x-applayout>
