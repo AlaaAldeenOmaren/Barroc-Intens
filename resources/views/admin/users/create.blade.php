@@ -1,57 +1,68 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <title>Gebruiker aanmaken - Barroc Intens</title>
-</head>
-<body>
-    <h1>Nieuwe gebruiker aanmaken</h1>
-
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
-
-    <form method="POST" action="{{ route('admin.users.store') }}">
-        @csrf
-
-        <div>
-            <label for="name">Naam</label>
-            <input id="name" type="text" name="name" value="{{ old('name') }}" required>
+<x-applayout>
+    <div class="max-w-2xl mx-auto px-6 py-8 space-y-6">
+        <div class="flex items-center justify-between">
+            <h1 class="text-xl font-semibold">Nieuwe medewerker</h1>
+            <a href="{{ route('admin.users.index') }}" class="text-sm underline">Terug</a>
         </div>
 
-        <div>
-            <label for="email">E-mail</label>
-            <input id="email" type="email" name="email" value="{{ old('email') }}" required>
-        </div>
+        @if ($errors->any())
+            <div class="p-3 bg-red-100 text-red-800 rounded text-sm">
+                <ul class="list-disc list-inside space-y-1">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-        <div>
-            <label for="role_id">Rol</label>
-            <select id="role_id" name="role_id" required>
-                <option value="">-- Kies een rol --</option>
-                @foreach ($roles as $role)
-                    <option value="{{ $role->id }}" @selected(old('role_id') == $role->id)>
-                        {{ $role->name }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
+        <form method="POST" action="{{ route('admin.users.store') }}" class="border border-gray-200 rounded p-6 space-y-4">
+            @csrf
 
-        <div>
-            <label for="password">Wachtwoord</label>
-            <input id="password" type="password" name="password" required>
-        </div>
+            <div>
+                <label for="name" class="block text-sm font-medium mb-1">Naam</label>
+                <input id="name" type="text" name="name" value="{{ old('name') }}" required
+                    class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
+            </div>
 
-        <div>
-            <label for="password_confirmation">Bevestig wachtwoord</label>
-            <input id="password_confirmation" type="password" name="password_confirmation" required>
-        </div>
+            <div>
+                <label for="email" class="block text-sm font-medium mb-1">E-mail</label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required
+                    class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
+            </div>
 
-        <button type="submit">Opslaan</button>
-        <a href="{{ route('admin.users.index') }}">Annuleren</a>
-    </form>
-</body>
-</html>
+            <div>
+                <label for="role_id" class="block text-sm font-medium mb-1">Rol</label>
+                <select id="role_id" name="role_id" required
+                    class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
+                    <option value="">-- Kies rol --</option>
+                    @foreach ($roles as $role)
+                        <option value="{{ $role->id }}" @selected(old('role_id') == $role->id)>
+                            {{ $role->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium mb-1">Wachtwoord</label>
+                <input id="password" type="password" name="password" required
+                    class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
+            </div>
+
+            <div>
+                <label for="password_confirmation" class="block text-sm font-medium mb-1">Bevestig wachtwoord</label>
+                <input id="password_confirmation" type="password" name="password_confirmation" required
+                    class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+                <button type="submit" class="px-4 py-2 bg-gray-900 text-white rounded text-sm">
+                    Opslaan
+                </button>
+                <a href="{{ route('admin.users.index') }}" class="px-4 py-2 border border-gray-300 rounded text-sm">
+                    Annuleren
+                </a>
+            </div>
+        </form>
+    </div>
+</x-applayout>

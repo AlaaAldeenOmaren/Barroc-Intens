@@ -1,35 +1,68 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <title>Gebruikersbeheer - Barroc Intens</title>
-</head>
-<body>
-    <h1>Gebruikers</h1>
+<x-applayout>
+    <div class="max-w-6xl mx-auto px-6 py-8 space-y-6">
+        <div class="flex flex-wrap items-center gap-4 border-b border-gray-200 pb-3 text-sm">
+            <a href="{{ route('admin.dashboard') }}" class="font-medium hover:underline">Dashboard</a>
+            <a href="{{ route('admin.users.index') }}" class="font-medium underline">Medewerkers</a>
+            <a href="{{ route('admin.companies.index') }}" class="font-medium hover:underline">Klanten</a>
+        </div>
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+        <div class="flex items-center justify-between">
+            <h1 class="text-xl font-semibold">Medewerkers ({{ $users->total() }})</h1>
+            <a href="{{ route('admin.users.create') }}" class="px-4 py-2 bg-gray-900 text-white rounded text-sm">
+                + Nieuwe medewerker
+            </a>
+        </div>
 
-    <a href="{{ route('admin.users.create') }}">+ Nieuwe gebruiker</a>
+        @if (session('success'))
+            <div class="p-3 bg-green-100 text-green-800 rounded text-sm">
+                {{ session('success') }}
+            </div>
+        @endif
 
-    <table border="1" cellpadding="6">
-        <thead>
-            <tr>
-                <th>Naam</th>
-                <th>E-mail</th>
-                <th>Rol</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($users as $user)
-                <tr>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>{{ $user->role?->name ?? '-' }}</td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
-</body>
-</html>
+        @if ($errors->any())
+            <div class="p-3 bg-red-100 text-red-800 rounded text-sm">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead class="bg-gray-100 border-b border-gray-200">
+                    <tr>
+                        <th class="py-2.5 px-4 font-semibold">Naam</th>
+                        <th class="py-2.5 px-4 font-semibold">E-mail</th>
+                        <th class="py-2.5 px-4 font-semibold">Rol</th>
+                        <th class="py-2.5 px-4 font-semibold">Acties</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @foreach ($users as $user)
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-2.5 px-4">{{ $user->name }}</td>
+                            <td class="py-2.5 px-4">{{ $user->email }}</td>
+                            <td class="py-2.5 px-4">{{ $user->role?->name ?? '-' }}</td>
+                            <td class="py-2.5 px-4">
+                                <div class="flex items-center gap-3">
+                                    <a href="{{ route('admin.users.edit', $user) }}" class="underline text-blue-600">
+                                        Bewerken
+                                    </a>
+                                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Weet je het zeker?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="underline text-red-600">
+                                            Verwijderen
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pt-2">
+            {{ $users->links() }}
+        </div>
+    </div>
+</x-applayout>

@@ -1,17 +1,21 @@
 <?php
 
-use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\CompanyController as AdminCompanyController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\Salescontroller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
+    if (! auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    return redirect(app(AuthController::class)->dashboardRouteFor(auth()->user()));
 })->name('home');
 
 // Authentication routes (Blade)
@@ -33,14 +37,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Protected routes
     Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        return redirect(app(AuthController::class)->dashboardRouteFor(auth()->user()));
     })->name('dashboard');
 
-    Route::middleware('role:Admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/users', [UserController::class, 'index'])->name('users.index');
-        Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
-        Route::post('/users', [UserController::class, 'store'])->name('users.store');
-    });
     // Inkoop route
     Route::get('/inkoop', function () {
         return view('inkoop.inkoophome');
@@ -49,6 +48,18 @@ Route::post('/logout', [AuthController::class, 'logout'])
       Route::resource('/sales', SalesController::class);
       Route::resource('/maintenance', MaintenanceController::class);
 
+    // Company & Quote
+    Route::resource('companies', CompanyController::class)->except(['destroy']);
+    Route::get('/company', [CompanyController::class, 'index'])->name('company.index');
+    Route::resource('quotes', QuoteController::class)->only(['index', 'create', 'store', 'show', 'update']);
+
+    // Admin routes
+    Route::middleware('role:Admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
+
+        Route::resource('users', AdminUserController::class);
+        Route::resource('companies', AdminCompanyController::class);
+    });
 });
 
 require __DIR__ . '/settings.php';

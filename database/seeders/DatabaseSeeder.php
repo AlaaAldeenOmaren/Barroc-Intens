@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Company;
 use App\Models\Role;
 use App\Models\User;
 use Cose\Hash;
@@ -18,13 +19,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-
         $this->call([
             RoleSeeder::class,
             TicketSeeder::class,
@@ -36,9 +30,12 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@test.com'],
             [
                 'name' => 'Admin User',
-                'password' => FacadesHash::make('password'),
-                'role_id' => $adminRole->id,
+                'password' => 'password',
+                'role_id' => $adminRole?->id,
             ]
         );
+
+        User::factory()->count(110)->create();
+        Company::factory()->count(110)->create();
     }
 }
