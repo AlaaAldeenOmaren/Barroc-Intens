@@ -2,12 +2,11 @@
 
 use App\Http\Controllers\Admin\CompanyController as AdminCompanyController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
-use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\QuoteController;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     if (! auth()->check()) {
@@ -21,15 +20,6 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
-});
-
-Route::middleware(['auth', 'verified'])->group(function () {
-      Route::get('/inkoop', function () {
-        return view('inkoop.inkoophome');
-    })->name('inkoophome');
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
-    Route::resource('companies', CompanyController::class)->except(['destroy']);
-    Route::resource('quotes', QuoteController::class)->only(['index', 'create', 'store', 'show', 'update']);
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])
@@ -47,8 +37,9 @@ Route::middleware('auth')->group(function () {
         return view('inkoop.inkoophome');
     })->name('inkoophome');
 
-    // Company & Quote resources
+    // Company & Quote
     Route::resource('companies', CompanyController::class)->except(['destroy']);
+    Route::get('/company', [CompanyController::class, 'index'])->name('company.index');
     Route::resource('quotes', QuoteController::class)->only(['index', 'create', 'store', 'show', 'update']);
 
     // Admin routes
