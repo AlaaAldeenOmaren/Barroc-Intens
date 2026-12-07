@@ -1,5 +1,5 @@
 <x-layouts.app>
-    <main class="p-6">
+    <main class="p-6 min-h-screen">
         <h1 class="text-xl font-semibold">Tickets</h1>
 
         @foreach ($tickets as $ticket)
