@@ -3,7 +3,9 @@
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\QuoteController;
+use App\Http\Controllers\Salescontroller;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,10 +18,9 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+}); // <-- add this
+
 Route::middleware(['auth', 'verified'])->group(function () {
-      Route::get('/inkoop', function () {
-        return view('inkoop.inkoophome');
-    })->name('inkoophome');
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
     Route::resource('companies', CompanyController::class)->except(['destroy']);
     Route::resource('quotes', QuoteController::class)->only(['index', 'create', 'store', 'show', 'update']);
@@ -30,7 +31,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth');
 
 // Protected routes
-Route::middleware('auth')->group(function () {
+    Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
@@ -44,6 +45,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/inkoop', function () {
         return view('inkoop.inkoophome');
     })->name('inkoophome');
+
+      Route::resource('/sales', SalesController::class);
+      Route::resource('/maintenance', MaintenanceController::class);
+
 });
 
 require __DIR__ . '/settings.php';
