@@ -23,7 +23,7 @@ class Salescontroller extends Controller
      */
     public function create()
     {
-       return view('sales.create');
+        return view('sales.create');
     }
 
     /**
@@ -31,22 +31,22 @@ class Salescontroller extends Controller
      */
     public function store(Request $request)
     {
-    $validated = $request->validate([
-        'description'  => 'required|string|max:500',
-       'type'   => 'required|in:periodic_maintenance,breakdown',
-        'priority'     => 'required|in:low,normal,high',
-        'scheduled_at' => 'required|date|after_or_equal:today',
-        'status' => 'required|in:new,scheduled,completed',
-    ]);
+        $validated = $request->validate([
+            'description' => 'required|string|max:500',
+            'type' => 'required|in:periodic_maintenance,breakdown',
+            'priority' => 'required|in:low,normal,high',
+            'scheduled_at' => 'required|date|after_or_equal:today',
+            'status' => 'required|in:new,scheduled,completed',
+        ]);
 
-    $validated['user_id']    = auth()->id();
-    $validated['company_id'] = Company::inRandomOrder()->value('id');
-    $validated['product_id'] = Product::inRandomOrder()->value('id');
+        $validated['user_id'] = auth()->id();
+        $validated['company_id'] = Company::inRandomOrder()->value('id');
+        $validated['product_id'] = Product::inRandomOrder()->value('id');
 
-    Ticket::create($validated);
+        Ticket::create($validated);
 
-    return redirect()->route('sales.index')->with('success', 'Task created.');
-}
+        return redirect()->route('sales.index')->with('success', 'Task created.');
+    }
 
     /**
      * Display the specified resource.
@@ -63,7 +63,7 @@ class Salescontroller extends Controller
     public function edit(string $id)
     {
         $tickets = Ticket::findOrFail($id);
-         return view('sales.edit', compact('tickets'));
+        return view('sales.edit', compact('tickets'));
     }
 
     /**
@@ -72,11 +72,11 @@ class Salescontroller extends Controller
     public function update(Request $request, string $id)
     {
         $validated = $request->validate([
-        'description'  => 'required|string|max:500',
-        'type'   => 'required|in:periodic_maintenance,breakdown',
-        'priority'     => 'required|in:low,normal,high',
-        'scheduled_at' => 'required|date|after_or_equal:today',
-        'status' => 'required|in:new,scheduled,completed',
+            'description' => 'required|string|max:500',
+            'type' => 'required|in:periodic_maintenance,breakdown',
+            'priority' => 'required|in:low,normal,high',
+            'scheduled_at' => 'required|date',
+            'status' => 'required|in:new,scheduled,completed',
         ]);
         $tickets = Ticket::findOrFail($id);
         $tickets->update($validated);
