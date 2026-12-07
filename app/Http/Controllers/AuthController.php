@@ -55,7 +55,7 @@ class AuthController extends Controller
             'Hoofd Maintenance' => route('maintenance.head.dashboard'),
             'Onderhoudsmedewerker' => route('maintenance.worker.dashboard'),
             'Klantenservice' => route('support.dashboard'),
-            default => route('dashboard'),
+            default => route('companies.index'),
         };
     }
 }
