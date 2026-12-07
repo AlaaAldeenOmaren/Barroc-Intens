@@ -34,6 +34,13 @@
                     <option value="scheduled" @selected($tickets->status == 'scheduled')>Scheduled</option>
                     <option value="completed" @selected($tickets->status == 'completed')>Completed</option>
                 </select>
+                @if ($errors->any())
+                    <ul class="text-red-400">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                @endif
                 <button type="submit">Submit</button>
             </div>
         </form>
