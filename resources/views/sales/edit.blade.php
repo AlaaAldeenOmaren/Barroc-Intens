@@ -6,7 +6,7 @@
 
             <div class="flex flex-col gap-4 max-w-lg bg-black p-6 rounded-lg text-white">
                 <label>Type</label>
-                <select class="bg-white rounded-md text-black" name="type">
+                <select class="bg-white rounded-lg text-black" name="type">
                     <option value="periodic_maintenance" @selected($tickets->type == 'periodic_maintenance')>Periodic maintenance</option>
                     <option value="breakdown" @selected($tickets->type == 'breakdown')>Breakdown</option>
                 </select>
