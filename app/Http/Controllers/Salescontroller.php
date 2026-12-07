@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Company;
+use App\Models\Product;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
 
@@ -13,7 +15,7 @@ class Salescontroller extends Controller
     public function index()
     {
         $tickets = Ticket::all();
-        return view('sales.home')->with('tickets', $tickets);
+        return view('sales.index')->with('tickets', $tickets);
     }
 
     /**
@@ -29,8 +31,22 @@ class Salescontroller extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+    $validated = $request->validate([
+        'description'  => 'required|string|max:500',
+       'type'   => 'required|in:periodic_maintenance,breakdown',
+        'priority'     => 'required|in:low,normal,high',
+        'scheduled_at' => 'required|date|after_or_equal:today',
+        'status' => 'required|in:new,scheduled,completed',
+    ]);
+
+    $validated['user_id']    = auth()->id();
+    $validated['company_id'] = Company::inRandomOrder()->value('id');
+    $validated['product_id'] = Product::inRandomOrder()->value('id');
+
+    Ticket::create($validated);
+
+    return redirect()->route('sales.index')->with('success', 'Task created.');
+}
 
     /**
      * Display the specified resource.
@@ -46,7 +62,8 @@ class Salescontroller extends Controller
      */
     public function edit(string $id)
     {
-         return view('sales.edit');
+        $tickets = Ticket::findOrFail($id);
+         return view('sales.edit', compact('tickets'));
     }
 
     /**
@@ -54,7 +71,16 @@ class Salescontroller extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+        'description'  => 'required|string|max:500',
+        'type'   => 'required|in:periodic_maintenance,breakdown',
+        'priority'     => 'required|in:low,normal,high',
+        'scheduled_at' => 'required|date|after_or_equal:today',
+        'status' => 'required|in:new,scheduled,completed',
+        ]);
+        $tickets = Ticket::findOrFail($id);
+        $tickets->update($validated);
+        return redirect()->route('sales.index');
     }
 
     /**
@@ -63,6 +89,6 @@ class Salescontroller extends Controller
     public function destroy(string $id)
     {
         Ticket::destroy($id);
-        return redirect()->route('sales.home');
+        return redirect()->route('sales.index');
     }
 }
