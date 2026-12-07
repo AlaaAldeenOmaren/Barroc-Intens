@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             RoleSeeder::class,
+            TicketSeeder::class,
         ]);
 
         $adminRole = Role::where('name', 'Admin')->first();
