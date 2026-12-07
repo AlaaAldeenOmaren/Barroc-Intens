@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -42,6 +43,20 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    public function dashboardRouteFor(User $user): string
+    {
+        return match ($user->role?->name) {
+            'Admin' => route('admin.dashboard'),
+            'Inkoop' => route('inkoophome'),
+            'Sales' => route('sales.dashboard'),
+            'Finance' => route('finance.dashboard'),
+            'Hoofd Maintenance' => route('maintenance.head.dashboard'),
+            'Onderhoudsmedewerker' => route('maintenance.worker.dashboard'),
+            'Klantenservice' => route('support.dashboard'),
+            default => route('dashboard'),
+        };
     }
 }
 
