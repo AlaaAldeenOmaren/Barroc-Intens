@@ -63,7 +63,7 @@ Route::middleware('auth')->group(function () {
 
     // Finance route
     Route::middleware('role:Admin,Finance')->group(function () {
-        Route::view('/finance', 'Finance.home')->name('finance.home');
+        Route::view('/finance', 'Finance.home')->name('Finance.home');
     });
 });
 
