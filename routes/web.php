@@ -35,7 +35,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth');
 
 // Protected routes
-    Route::middleware('auth')->group(function () {
+Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return redirect(app(AuthController::class)->dashboardRouteFor(auth()->user()));
     })->name('dashboard');
@@ -45,8 +45,8 @@ Route::post('/logout', [AuthController::class, 'logout'])
         return view('inkoop.inkoophome');
     })->name('inkoophome');
 
-      Route::resource('/sales', SalesController::class);
-      Route::resource('/maintenance', MaintenanceController::class);
+    Route::resource('/sales', SalesController::class);
+    Route::resource('/maintenance', MaintenanceController::class);
 
     // Company & Quote
     Route::resource('companies', CompanyController::class)->except(['destroy']);
@@ -55,10 +55,15 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
     // Admin routes
     Route::middleware('role:Admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
+        Route::get('/dashboard', fn() => view('admin.dashboard'))->name('dashboard');
 
         Route::resource('users', AdminUserController::class);
         Route::resource('companies', AdminCompanyController::class);
+    });
+
+    // Finance route
+    Route::middleware('role:Admin,Finance')->group(function () {
+        Route::view('/finance', 'Finance.home')->name('finance.home');
     });
 });
 
