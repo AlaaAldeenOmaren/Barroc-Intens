@@ -7,6 +7,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\Salescontroller;
+use App\Http\Controllers\TicketNoteController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -26,8 +27,6 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
-    Route::resource('companies', CompanyController::class)->except(['destroy']);
-    Route::resource('quotes', QuoteController::class)->only(['index', 'create', 'store', 'show', 'update']);
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])
@@ -45,13 +44,28 @@ Route::middleware('auth')->group(function () {
         return view('inkoop.inkoophome');
     })->name('inkoophome');
 
-    Route::resource('/sales', SalesController::class);
     Route::resource('/maintenance', MaintenanceController::class);
 
-    // Company & Quote
-    Route::resource('companies', CompanyController::class)->except(['destroy']);
-    Route::get('/company', [CompanyController::class, 'index'])->name('company.index');
-    Route::resource('quotes', QuoteController::class)->only(['index', 'create', 'store', 'show', 'update']);
+    // Breakdowns: Sales and customer service report/edit them, maintenance may only view
+    Route::middleware('role:Sales,Klantenservice')->group(function () {
+        Route::resource('/sales', SalesController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
+        Route::post('/sales/{ticket}/notes', [TicketNoteController::class, 'store'])
+            ->whereNumber('ticket')->name('sales.notes.store');
+        Route::get('/support', fn () => redirect()->route('sales.index'))->name('support.dashboard');
+    });
+    Route::middleware('role:Sales,Klantenservice,Hoofd Maintenance,Onderhoudsmedewerker')->group(function () {
+        Route::resource('/sales', SalesController::class)->only(['index', 'show']);
+    });
+
+    // Customers and quotes: Sales (Finance may only view quotes)
+    Route::middleware('role:Sales')->group(function () {
+        Route::resource('companies', CompanyController::class)->except(['destroy']);
+        Route::get('/company', [CompanyController::class, 'index'])->name('company.index');
+        Route::resource('quotes', QuoteController::class)->only(['create', 'store', 'update']);
+    });
+    Route::middleware('role:Sales,Finance')->group(function () {
+        Route::resource('quotes', QuoteController::class)->only(['index', 'show']);
+    });
 
     // Admin routes
     Route::middleware('role:Admin')->prefix('admin')->name('admin.')->group(function () {

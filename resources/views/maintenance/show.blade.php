@@ -7,5 +7,10 @@
         <p>Status: {{ $tickets->status }}</p>
         <p>Scheduled: {{ $tickets->scheduled_at }}</p>
         <p>Description: {{ $tickets->description }}</p>
+
+        <h2 class="mt-6 text-lg font-semibold">Notities</h2>
+        <div class="mt-2 grid gap-3 max-w-2xl">
+            <x-ticket-notes :ticket="$tickets" />
+        </div>
     </main>
 </x-layouts.app>

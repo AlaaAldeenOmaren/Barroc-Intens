@@ -18,6 +18,7 @@ class Note extends Model
     protected $fillable = [
         'company_id',
         'user_id',
+        'ticket_id',
         'type',
         'note',
     ];
@@ -33,6 +34,7 @@ class Note extends Model
             'id' => 'integer',
             'company_id' => 'integer',
             'user_id' => 'integer',
+            'ticket_id' => 'integer',
         ];
     }
 
@@ -44,5 +46,10 @@ class Note extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function ticket(): BelongsTo
+    {
+        return $this->belongsTo(Ticket::class);
     }
 }

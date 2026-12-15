@@ -10,11 +10,18 @@ use Illuminate\View\View;
 
 class CompanyController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $companies = Company::latest('id')->paginate(25);
+        // same customer table as /companies (Sales)
+        $search = trim((string) $request->query('search', ''));
 
-        return view('admin.companies.index', compact('companies'));
+        $companies = Company::query()
+            ->when($search !== '', fn ($query) => $query->where('name', 'like', '%'.$search.'%'))
+            ->orderBy('name')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin.companies.index', compact('companies', 'search'));
     }
 
     public function create(): View

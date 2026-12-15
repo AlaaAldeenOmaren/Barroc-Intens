@@ -6,19 +6,23 @@
             <h2 class="text-2xl font-semibold">Offertes</h2>
             <p class="text-sm text-gray-500">Goedgekeurde offertes zijn zichtbaar voor Finance.</p>
         </div>
-        <a href="{{ route('quotes.create') }}" class="rounded-lg bg-black px-5 py-3 text-white">Nieuwe offerte</a>
+        @if (auth()->user()?->role?->name !== 'Finance')
+            <a href="{{ route('quotes.create') }}" class="rounded-lg bg-black px-5 py-3 text-white">Nieuwe offerte</a>
+        @endif
     </div>
 
     @if (session('status'))
         <p class="rounded-lg bg-green-100 p-3 text-green-800">{{ session('status') }}</p>
     @endif
 
+    @if (auth()->user()?->role?->name !== 'Finance')
     <div class="flex flex-wrap gap-2">
         @foreach ([null => 'Alle', 'draft' => 'Wacht op goedkeuring', 'approved' => 'Goedgekeurd'] as $value => $label)
             <a href="{{ route('quotes.index', $value ? ['status' => $value] : []) }}"
                class="flex h-12 items-center rounded-lg border px-5 {{ $status == $value ? 'bg-black text-white' : '' }}">{{ $label }}</a>
         @endforeach
     </div>
+    @endif
 
     <div class="overflow-x-auto rounded-xl border">
         <table class="w-full text-left text-sm">

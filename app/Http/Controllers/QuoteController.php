@@ -15,7 +15,8 @@ class QuoteController extends Controller
 {
     public function index(Request $request): View
     {
-        $status = $request->query('status');
+        // Finance only sees approved quotes
+        $status = $request->user()->role?->name === 'Finance' ? 'approved' : $request->query('status');
 
         $quotes = Quote::query()
             ->with(['company', 'product'])
@@ -52,8 +53,10 @@ class QuoteController extends Controller
         return to_route('quotes.show', $quote)->with('status', 'Offerte aangemaakt.');
     }
 
-    public function show(Quote $quote): View
+    public function show(Request $request, Quote $quote): View
     {
+        abort_if($request->user()->role?->name === 'Finance' && $quote->status !== 'approved', 403);
+
         $quote->load(['company', 'user', 'product', 'beanProduct']);
 
         return view('quotes.show', compact('quote'));

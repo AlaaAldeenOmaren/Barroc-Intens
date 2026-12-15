@@ -40,7 +40,7 @@
 
     <div class="flex flex-wrap gap-2">
         <a href="{{ route('quotes.index') }}" class="flex h-12 items-center rounded-lg border px-5">Terug</a>
-        @if ($quote->status === 'draft')
+        @if ($quote->status === 'draft' && in_array(auth()->user()?->role?->name, ['Admin', 'Sales'], true))
             @foreach (['approved' => ['Goedkeuren', 'bg-black text-white'], 'rejected' => ['Afwijzen', 'border text-red-700']] as $value => [$label, $classes])
                 <form method="POST" action="{{ route('quotes.update', $quote) }}">
                     @csrf

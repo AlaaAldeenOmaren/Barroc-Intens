@@ -62,4 +62,46 @@ class Ticket extends Model
     {
         return $this->hasMany(WorkOrder::class);
     }
+
+    public function notes(): HasMany
+    {
+        return $this->hasMany(Note::class);
+    }
+
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            'new' => 'Nieuw',
+            'scheduled' => 'Ingepland',
+            'completed' => 'Afgehandeld',
+            default => (string) $this->status,
+        };
+    }
+
+    public function typeLabel(): string
+    {
+        return match ($this->type) {
+            'breakdown' => 'Storing',
+            'periodic_maintenance' => 'Periodiek onderhoud',
+            default => (string) $this->type,
+        };
+    }
+
+    public function priorityLabel(): string
+    {
+        return match ($this->priority) {
+            'low' => 'Laag',
+            'normal' => 'Normaal',
+            'high' => 'Hoog',
+            default => (string) $this->priority,
+        };
+    }
+
+    /**
+     * Name of the technician on the latest work order (null if none yet).
+     */
+    public function technicianName(): ?string
+    {
+        return $this->workOrders->sortByDesc('id')->first()?->user?->name;
+    }
 }

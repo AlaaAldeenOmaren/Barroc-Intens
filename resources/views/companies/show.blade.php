@@ -6,6 +6,9 @@
         <div class="flex gap-2">
             <a href="{{ route('companies.index') }}" class="flex h-12 items-center rounded-lg border px-5">Terug</a>
             <a href="{{ route('quotes.create', ['company_id' => $company->id]) }}" class="flex h-12 items-center rounded-lg border px-5">Offerte maken</a>
+            @if (in_array(auth()->user()?->role?->name, ['Admin', 'Sales', 'Klantenservice'], true))
+                <a href="{{ route('sales.create', ['company_id' => $company->id]) }}" class="flex h-12 items-center rounded-lg border px-5">Storing melden</a>
+            @endif
             <a href="{{ route('companies.edit', $company) }}" class="flex h-12 items-center rounded-lg bg-black px-5 text-white">Bewerken</a>
         </div>
     </div>
